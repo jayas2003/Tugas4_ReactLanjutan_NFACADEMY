@@ -1,27 +1,49 @@
-import React from 'react';
+import React, { useState } from "react";
 
-const AuthorList = ({ authors, onEdit, onDelete }) => {
+const AuthorList = ({ authors, onDelete, onUpdate }) => {
+  const [editId, setEditId] = useState(null);
+  const [newName, setNewName] = useState("");
+
+  const startEdit = (id, name) => {
+    setEditId(id);
+    setNewName(name);
+  };
+
+  const saveEdit = (id) => {
+    onUpdate(id, newName);
+    setEditId(null);
+  };
+
   return (
-    <ul style={{ listStyle: 'none', padding: 0 }}>
-      {authors.map((author) => (
-        <li key={author.id} style={{ padding: '8px', borderBottom: '1px solid #ddd', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span>{author.name}</span>
-          <div>
-            <button
-              onClick={() => onEdit(author)}
-              style={{ marginRight: '5px', padding: '4px 8px', cursor: 'pointer', borderRadius: '5px', border: 'none', backgroundColor: '#4caf50', color: '#fff' }}
-            >
-              Edit
-            </button>
-            <button
-              onClick={() => onDelete(author.id)}
-              style={{ padding: '4px 8px', cursor: 'pointer', borderRadius: '5px', border: 'none', backgroundColor: '#f44336', color: '#fff' }}
-            >
-              Delete
-            </button>
-          </div>
-        </li>
-      ))}
+    <ul className="list">
+      {authors.length === 0 ? (
+        <p className="no-data">No authors available.</p>
+      ) : (
+        authors.map((author) => (
+          <li key={author.id} className="list-item">
+            {editId === author.id ? (
+              <>
+                <input
+                  value={newName}
+                  onChange={(e) => setNewName(e.target.value)}
+                />
+                <div>
+                  <button className="btn btn-edit" onClick={() => saveEdit(author.id)}>Save</button>
+                  <button className="btn btn-delete" onClick={() => setEditId(null)}>Cancel</button>
+                </div>
+              </>
+            ) : (
+              <>
+                {author.name}
+                <div>
+                  <button className="btn btn-edit" onClick={() => startEdit(author.id, author.name)}>Edit</button>
+                  <button className="btn btn-delete" onClick={() => onDelete(author.id)}>Delete</button>
+                </div>
+              </>
+            )}
+          </li>
+        ))
+      )}
     </ul>
   );
 };

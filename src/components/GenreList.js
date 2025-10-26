@@ -1,27 +1,49 @@
-import React from 'react';
+import React, { useState } from "react";
 
-const GenreList = ({ genres, onEdit, onDelete }) => {
+const GenreList = ({ genres, onDelete, onUpdate }) => {
+  const [editId, setEditId] = useState(null);
+  const [newName, setNewName] = useState("");
+
+  const startEdit = (id, name) => {
+    setEditId(id);
+    setNewName(name);
+  };
+
+  const saveEdit = (id) => {
+    onUpdate(id, newName);
+    setEditId(null);
+  };
+
   return (
-    <ul style={{ listStyle: 'none', padding: 0 }}>
-      {genres.map((genre) => (
-        <li key={genre.id} style={{ padding: '8px', borderBottom: '1px solid #ddd', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span>{genre.name}</span>
-          <div>
-            <button
-              onClick={() => onEdit(genre)}
-              style={{ marginRight: '5px', padding: '4px 8px', cursor: 'pointer', borderRadius: '5px', border: 'none', backgroundColor: '#4caf50', color: '#fff' }}
-            >
-              Edit
-            </button>
-            <button
-              onClick={() => onDelete(genre.id)}
-              style={{ padding: '4px 8px', cursor: 'pointer', borderRadius: '5px', border: 'none', backgroundColor: '#f44336', color: '#fff' }}
-            >
-              Delete
-            </button>
-          </div>
-        </li>
-      ))}
+    <ul className="list">
+      {genres.length === 0 ? (
+        <p className="no-data">No genres available.</p>
+      ) : (
+        genres.map((genre) => (
+          <li key={genre.id} className="list-item">
+            {editId === genre.id ? (
+              <>
+                <input
+                  value={newName}
+                  onChange={(e) => setNewName(e.target.value)}
+                />
+                <div>
+                  <button className="btn btn-edit" onClick={() => saveEdit(genre.id)}>Save</button>
+                  <button className="btn btn-delete" onClick={() => setEditId(null)}>Cancel</button>
+                </div>
+              </>
+            ) : (
+              <>
+                {genre.name}
+                <div>
+                  <button className="btn btn-edit" onClick={() => startEdit(genre.id, genre.name)}>Edit</button>
+                  <button className="btn btn-delete" onClick={() => onDelete(genre.id)}>Delete</button>
+                </div>
+              </>
+            )}
+          </li>
+        ))
+      )}
     </ul>
   );
 };

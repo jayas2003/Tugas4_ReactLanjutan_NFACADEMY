@@ -1,45 +1,23 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from "react";
 
-const AuthorForm = ({ onAdd, editData, onUpdate }) => {
-  const [name, setName] = useState('');
-
-  useEffect(() => {
-    if (editData) setName(editData.name);
-  }, [editData]);
+const AuthorForm = ({ onAdd }) => {
+  const [name, setName] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (editData) {
-      onUpdate({ ...editData, name });
-    } else {
-      onAdd({ id: Date.now(), name });
-    }
-    setName('');
+    onAdd(name);
+    setName("");
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '10px', marginBottom: '15px' }}>
+    <form className="form-group" onSubmit={handleSubmit}>
       <input
         type="text"
-        placeholder="Enter author name"
+        placeholder="Enter author name..."
         value={name}
         onChange={(e) => setName(e.target.value)}
-        required
-        style={{ flex: 1, padding: '8px', borderRadius: '5px', border: '1px solid #ccc' }}
       />
-      <button
-        type="submit"
-        style={{
-          padding: '8px 15px',
-          backgroundColor: '#fdb018',
-          border: 'none',
-          borderRadius: '5px',
-          cursor: 'pointer',
-          color: '#fff'
-        }}
-      >
-        {editData ? 'Update Author' : 'Add Author'}
-      </button>
+      <button className="btn-add" type="submit">Add</button>
     </form>
   );
 };

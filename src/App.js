@@ -1,13 +1,9 @@
-import React from 'react';
-import './App.css';
-import Admin from './pages/Admin';
+import React from "react";
+import Admin from "./pages/Admin";
+import "./App.css";
 
 function App() {
-  return (
-    <div className="App">
-      <Admin />  {/* langsung panggil komponen Admin */}
-    </div>
-  );
+  return <Admin />;
 }
 
 export default App;
