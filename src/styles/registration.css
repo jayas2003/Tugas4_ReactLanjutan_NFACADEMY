@@ -1,0 +1,10 @@
+/* src/styles/registration.css */
+.registration-wrap { max-width: 680px; margin: 0 auto; padding: 24px; font-family: Arial, sans-serif; }
+.registration-wrap h2 { font-size: 24px; margin-bottom: 12px; }
+.registration-wrap label { display: block; margin-bottom: 12px; }
+.registration-wrap input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+.registration-wrap .error { color: #b91c1c; font-size: 13px; margin-top: 6px; }
+.registration-wrap .actions { display:flex; gap:8px; align-items:center; margin-top:8px; }
+.registration-wrap .btn-primary { background:#2563eb; color:white; padding:8px 12px; border-radius:6px; border:none; cursor:pointer; }
+.registration-wrap .btn-secondary { background:#fff; border:1px solid #ddd; padding:8px 12px; border-radius:6px; cursor:pointer; }
+.registration-wrap .success { margin-top:12px; padding:10px; background:#ecfdf5; color:#065f46; border-radius:6px; }

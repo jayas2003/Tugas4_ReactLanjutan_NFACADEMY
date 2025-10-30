@@ -1,9 +1,9 @@
-import React from "react";
-import Admin from "./pages/Admin";
-import "./App.css";
+import RegistrationForm from "./components/RegistrationForm";
 
-function App() {
-  return <Admin />;
+export default function App() {
+  return (
+    <div style={{ padding: 20 }}>
+      <RegistrationForm />
+    </div>
+  );
 }
-
-export default App;
