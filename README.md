@@ -1,70 +1,84 @@
-# Getting Started with Create React App
+# React Role-Based Access Routing
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Tugas React JS Lanjutan #4 – Routing & Hak Akses Pengguna
 
-## Available Scripts
+## 📘 Deskripsi
+Aplikasi ini menampilkan implementasi **Protected Route** dan **Role-Based Access** menggunakan **React Router v6** dan **Context API**.  
+Dibuat untuk membatasi akses antara **User** dan **Admin** sesuai peran masing-masing.
 
-In the project directory, you can run:
+## 🚀 Fitur Utama
+- Login demo dengan pilihan role (`user` / `admin`)
+- Proteksi halaman berdasarkan login
+- Role-based routing (admin-only page)
+- Simulasi otorisasi dengan localStorage
 
-### `npm start`
+## 🛠️ Teknologi
+- React JS
+- React Router DOM v6
+- Context API
+- Tailwind CSS (optional)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🧩 Struktur Folder
+src/
+├── App.jsx
+├── auth/
+│ └── AuthContext.jsx
+├── routes/
+│ ├── ProtectedRoute.jsx
+│ └── AdminRoute.jsx
+├── pages/
+│ ├── Home.jsx
+│ ├── Profile.jsx
+│ ├── AdminDashboard.jsx
+│ ├── Login.jsx
+│ ├── Unauthorized.jsx
+│ └── NotFound.jsx
+└── components/
+└── Nav.jsx
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
 
-### `npm test`
+## ⚙️ Cara Menjalankan
+1. Jalankan perintah:
+   ```bash
+   npm install
+   npm start
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Akses di browser: http://localhost:5173 (atau sesuai port).
 
-### `npm run build`
+Login dengan role admin atau user untuk menguji hak akses.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+👨‍💻 Author
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Nama: Jayas Permana
+NIM: 0110223070
+Kelas: Informatika
+Tugas: React JS Lanjutan #4
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 📘 3. Isi File Word untuk Pengumpulan LMS
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Judul:**  
+> Tugas React JS Lanjutan #4 – Routing & Hak Akses Pengguna
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Nama:** Jayas Permana  
+**NIM:** 0110223070  
+**Kelas:** Informatika  
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+**Deskripsi Singkat:**  
+Proyek ini menerapkan sistem routing dan hak akses pengguna (role-based access) pada aplikasi React JS menggunakan React Router v6 dan Context API. Aplikasi membedakan peran antara *user* dan *admin*, di mana halaman *Admin Dashboard* hanya bisa diakses oleh admin. Data login disimpan sementara di *localStorage* untuk simulasi autentikasi.
 
-## Learn More
+**Link Repository GitHub:**  
+> [https://github.com/jayas2003/React_RoleAccess_Routing](https://github.com/jayas2003/React_RoleAccess_Routing)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Catatan Pengujian:**  
+1. Jalankan `npm start`  
+2. Coba akses `/profile` tanpa login → diarahkan ke `/login`  
+3. Login sebagai *user* → hanya bisa lihat `/profile`  
+4. Login sebagai *admin* → bisa lihat `/admin`  
+5. Klik *Logout* → kembali ke beranda  
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
